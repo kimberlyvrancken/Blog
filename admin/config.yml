@@ -17,6 +17,7 @@ collections:
         file: _data/about.yml
         format: yaml
         fields:
+          - { label: Entry name, name: title, widget: hidden, default: About me }
           - { label: Homepage welcome title, name: welcome_title, widget: string }
           - { label: Homepage introduction, name: welcome_text, widget: text }
           - { label: Profile introduction, name: profile_intro, widget: text }
@@ -62,6 +63,39 @@ collections:
             widget: list
             required: false
             field: { label: Skill, name: skill, widget: string }
+  - name: overview
+    label: Homepage overview
+    files:
+      - name: cards
+        label: Reading, watching and listening
+        file: _data/overview.yml
+        format: yaml
+        fields:
+          - { label: Entry name, name: title, widget: hidden, default: Homepage overview }
+          - label: Reading
+            name: reading
+            widget: object
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Book image, name: image, widget: image, required: false }
+              - { label: Image description, name: image_alt, widget: string, required: false }
+              - { label: Placeholder text, name: placeholder, widget: string }
+          - label: Watching
+            name: watching
+            widget: object
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Movie image, name: image, widget: image, required: false }
+              - { label: Image description, name: image_alt, widget: string, required: false }
+              - { label: Placeholder text, name: placeholder, widget: string }
+          - label: Listening
+            name: listening
+            widget: object
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Album image, name: image, widget: image, required: false }
+              - { label: Image description, name: image_alt, widget: string, required: false }
+              - { label: Placeholder text, name: placeholder, widget: string }
   - name: posts
     label: Articles
     label_singular: Article

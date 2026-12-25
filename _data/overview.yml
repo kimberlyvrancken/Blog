@@ -1,0 +1,16 @@
+title: Homepage overview
+reading:
+  title: What I’m reading
+  image: ""
+  image_alt: ""
+  placeholder: Book cover image
+watching:
+  title: What I’m watching
+  image: ""
+  image_alt: ""
+  placeholder: Movie image
+listening:
+  title: What I’m listening to
+  image: ""
+  image_alt: ""
+  placeholder: Album cover image

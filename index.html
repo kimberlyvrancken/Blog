@@ -126,6 +126,14 @@
         aspect-ratio: auto;
       }
 
+      .overview-image {
+        display: block;
+        flex: 1;
+        width: 100%;
+        min-height: 240px;
+        object-fit: cover;
+      }
+
       .image-placeholder {
         aspect-ratio: 4 / 3;
         display: grid;
@@ -313,6 +321,7 @@
         .current-card { min-height: 300px; padding: 15px; }
         .image-placeholder { aspect-ratio: 16 / 8; }
         .current-card .image-placeholder { min-height: 200px; aspect-ratio: auto; }
+        .overview-image { min-height: 200px; }
         .post-grid { grid-template-columns: 1fr; gap: 13px; padding-bottom: 60px; }
         .post-card.featured { grid-column: auto; min-height: 270px; padding: 27px 25px; }
         .post-card { min-height: 230px; }
@@ -363,18 +372,18 @@
 
       <section class="current-section" aria-label="Current reading, watching, and listening">
         <div class="current-grid">
+          {% assign overview_keys = "reading,watching,listening" | split: "," %}
+          {% for key in overview_keys %}
+          {% assign card = site.data.overview[key] %}
           <article class="current-card">
-            <h3>What I’m reading</h3>
-            <div class="image-placeholder" role="img" aria-label="Placeholder for a book cover"><span>Book cover image</span></div>
+            <h3>{{ card.title | escape }}</h3>
+            {% if card.image and card.image != "" %}
+              <img class="overview-image" src="{{ card.image | relative_url }}" alt="{{ card.image_alt | escape }}">
+            {% else %}
+              <div class="image-placeholder"><span>{{ card.placeholder | escape }}</span></div>
+            {% endif %}
           </article>
-          <article class="current-card">
-            <h3>What I’m watching</h3>
-            <div class="image-placeholder" role="img" aria-label="Placeholder for a movie image"><span>Movie image</span></div>
-          </article>
-          <article class="current-card">
-            <h3>What I’m listening to</h3>
-            <div class="image-placeholder" role="img" aria-label="Placeholder for an album cover"><span>Album cover image</span></div>
-          </article>
+          {% endfor %}
         </div>
       </section>
 
