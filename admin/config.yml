@@ -1,0 +1,66 @@
+backend:
+  name: turbo-github
+  turbo_site_id: 394781cf-a85f-44d6-bb99-019ea6c8eba4
+  branch: main
+
+site_url: https://antonieschoofs.github.io/KimberlyBlog
+display_url: https://antonieschoofs.github.io/KimberlyBlog
+media_folder: assets/uploads
+public_folder: /assets/uploads
+
+collections:
+  - name: posts
+    label: Articles
+    label_singular: Article
+    folder: _posts
+    create: true
+    delete: true
+    extension: md
+    format: frontmatter
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - label: Title
+        name: title
+        widget: string
+      - label: Publication date
+        name: date
+        widget: datetime
+        format: YYYY-MM-DDTHH:mm:ssZ
+      - label: Section
+        name: category
+        widget: select
+        options:
+          - Literature
+          - Movies
+          - Music
+          - Other
+      - label: Short preview
+        name: excerpt
+        widget: text
+      - label: Article type
+        name: article_type
+        widget: select
+        default: essay
+        options:
+          - review
+          - essay
+          - list
+          - reflection
+          - project
+      - label: Rating out of 5
+        name: rating
+        widget: number
+        min: 1
+        max: 5
+        required: false
+      - label: Cover image
+        name: image
+        widget: image
+        required: false
+      - label: Image description
+        name: image_alt
+        widget: string
+        required: false
+      - label: Article
+        name: body
+        widget: markdown

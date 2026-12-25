@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{{ page.description | escape }}">
+    <title>{{ page.title }} — Blog Name</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ '/sections/section.css' | relative_url }}">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="site-name" href="{{ '/' | relative_url }}">Blog Name</a>
+        <nav class="site-nav" aria-label="Section navigation"><ul>
+          <li><a href="{{ '/sections/about-me.html' | relative_url }}">About me</a></li>
+          <li><a href="{{ '/sections/literature.html' | relative_url }}"{% if page.category == "Literature" %} aria-current="page"{% endif %}>Literature</a></li>
+          <li><a href="{{ '/sections/movies.html' | relative_url }}"{% if page.category == "Movies" %} aria-current="page"{% endif %}>Movies</a></li>
+          <li><a href="{{ '/sections/music.html' | relative_url }}"{% if page.category == "Music" %} aria-current="page"{% endif %}>Music</a></li>
+          <li><a href="{{ '/sections/other.html' | relative_url }}"{% if page.category == "Other" %} aria-current="page"{% endif %}>Other</a></li>
+        </ul></nav>
+      </div>
+    </header>
+    <main class="section-main">
+      <a class="back-link" href="{{ '/' | relative_url }}">← Back to the homepage</a>
+      <header class="section-intro"><h1>{{ page.title }}</h1><p>{{ page.description }}</p></header>
+      <div class="section-articles">
+        {% assign section_posts = site.posts | where: "category", page.category %}
+        {% for post in section_posts %}
+          <a class="section-card" href="{{ post.url | relative_url }}">
+            {% if post.image %}<img class="section-cover" src="{{ post.image | relative_url }}" alt="{{ post.image_alt | default: post.title | escape }}">{% endif %}
+            <div class="article-meta"><span class="article-category">{{ post.category }}</span><span>/</span><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%B %-d, %Y" }}</time></div>
+            <h2>{{ post.title }}</h2>
+            <p>{{ post.excerpt }}</p>
+            <span class="article-type">{{ post.article_type | default: "article type" }}</span>
+            {% if post.article_type == "review" %}
+              {% assign rating_value = post.rating | default: 0 | plus: 0 %}
+              <span class="article-rating" role="img" aria-label="{% if rating_value > 0 %}Rated {{ rating_value }} out of 5{% else %}Not yet rated{% endif %}">{% for star in (1..5) %}{% if star <= rating_value %}★{% else %}☆{% endif %}{% endfor %}</span>
+            {% endif %}
+          </a>
+        {% endfor %}
+      </div>
+    </main>
+    <footer class="site-footer"><div class="footer-inner">Blog Name</div></footer>
+  </body>
+</html>

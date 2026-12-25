@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{{ page.excerpt | strip_html | escape }}">
+    <title>{{ page.title }} — Blog Name</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ '/articles/article.css' | relative_url }}">
+  </head>
+  <body>
+    <header class="site-header"><div class="header-inner"><a class="site-name" href="{{ '/' | relative_url }}">Blog Name</a></div></header>
+    <main class="article-main">
+      <a class="back-link" href="{{ '/sections/' | append: page.category | downcase | append: '.html' | relative_url }}">← Back to {{ page.category }}</a>
+      <article>
+        <div class="article-meta"><span class="article-category">{{ page.category }}</span><span>/</span><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time></div>
+        <h1>{{ page.title }}</h1>
+        <p class="article-lede">{{ page.excerpt }}</p>
+        {% if page.image %}<img class="article-cover" src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title | escape }}">{% endif %}
+        <p class="article-kind">{{ page.article_type | default: "article type" }}</p>
+        {% if page.article_type == "review" %}
+          {% assign rating_value = page.rating | default: 0 | plus: 0 %}
+          <div class="article-rating" role="img" aria-label="{% if rating_value > 0 %}Rated {{ rating_value }} out of 5{% else %}Not yet rated{% endif %}">{% for star in (1..5) %}{% if star <= rating_value %}★{% else %}☆{% endif %}{% endfor %}</div>
+        {% endif %}
+        <div class="article-content">{{ content }}</div>
+      </article>
+      {% assign related_posts = site.posts | where: "category", page.category %}
+      <section class="related-section" aria-labelledby="related-title">
+        <h2 id="related-title">Read more on “{{ page.category }}”</h2>
+        {% assign has_related = false %}
+        {% for related in related_posts %}
+          {% unless related.url == page.url %}
+            {% assign has_related = true %}
+            <a class="related-card" href="{{ related.url | relative_url }}">
+              <span class="related-category">{{ related.article_type | default: "article type" }}</span>
+              <h3>{{ related.title }}</h3>
+              <p>{{ related.excerpt }}</p>
+            </a>
+          {% endunless %}
+        {% endfor %}
+        {% unless has_related %}<div class="related-placeholder"><p>More articles from this subsection will appear here.</p></div>{% endunless %}
+      </section>
+    </main>
+    <footer class="site-footer"><div class="footer-inner">Blog Name</div></footer>
+  </body>
+</html>
