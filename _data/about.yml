@@ -34,22 +34,6 @@ experience:
     dates: "2023"
     description: "Translating financial texts and proofreading text that were first
       produced by AI. "
-highlights:
-  - "[A meaningful achievement, recognition, or milestone]"
-  - "[A project or contribution you are especially proud of]"
-  - "[A result you can describe with a clear example or number]"
-portfolio:
-  - title: "[Project or portfolio item]"
-    year: "[Year]"
-    role: "[Your role or contribution]"
-    description: Introduce the work, the goal, and what you contributed.
-    url: ""
-  - title: "[Another project or piece of work]"
-    year: "[Year]"
-    role: "[Your role or contribution]"
-    description: Use this space for another project, publication, exhibition, or
-      piece of work.
-    url: ""
 education:
   - title: Master's in Western Literature
     institution: KU Leuven

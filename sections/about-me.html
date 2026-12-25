@@ -6,7 +6,7 @@ permalink: /sections/about-me.html
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="About me: background, experience, highlights, and selected work.">
+    <meta name="description" content="About me: education, experience, and skills.">
     <title>About me — Blog Name</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,41 +49,6 @@ permalink: /sections/about-me.html
         <p class="profile-lede">{{ about.profile_intro | escape }}</p>
       </header>
 
-      {% if about.experience.size > 0 %}
-      <section class="resume-section" aria-labelledby="experience-title">
-        <h2 id="experience-title">Experience</h2>
-        {% for entry in about.experience %}
-        <article class="resume-entry">
-          <h3>{{ entry.title | escape }}</h3>
-          <p class="resume-meta">{{ entry.organization | escape }}{% if entry.location %} · {{ entry.location | escape }}{% endif %}{% if entry.dates %} · {{ entry.dates | escape }}{% endif %}</p>
-          <p>{{ entry.description | escape | newline_to_br }}</p>
-        </article>
-        {% endfor %}
-      </section>
-      {% endif %}
-
-      {% if about.highlights.size > 0 %}
-      <section class="resume-section" aria-labelledby="highlights-title">
-        <h2 id="highlights-title">Highlights</h2>
-        <ul class="resume-list">
-          {% for highlight in about.highlights %}<li>{{ highlight | escape }}</li>{% endfor %}
-        </ul>
-      </section>
-      {% endif %}
-
-      {% if about.portfolio.size > 0 %}
-      <section class="resume-section" aria-labelledby="portfolio-title">
-        <h2 id="portfolio-title">Portfolio</h2>
-        {% for entry in about.portfolio %}
-        <article class="resume-entry">
-          <h3>{% if entry.url and entry.url != "" %}<a href="{{ entry.url | escape }}">{{ entry.title | escape }}</a>{% else %}{{ entry.title | escape }}{% endif %}</h3>
-          <p class="resume-meta">{{ entry.year | escape }}{% if entry.role %} · {{ entry.role | escape }}{% endif %}</p>
-          <p>{{ entry.description | escape | newline_to_br }}</p>
-        </article>
-        {% endfor %}
-      </section>
-      {% endif %}
-
       {% if about.education.size > 0 %}
       <section class="resume-section" aria-labelledby="education-title">
         <h2 id="education-title">Education</h2>
@@ -92,6 +57,19 @@ permalink: /sections/about-me.html
           <h3>{{ entry.title | escape }}</h3>
           <p class="resume-meta">{{ entry.institution | escape }}{% if entry.location %} · {{ entry.location | escape }}{% endif %} · {{ entry.year | escape }}</p>
           {% if entry.description %}<p>{{ entry.description | escape | newline_to_br }}</p>{% endif %}
+        </article>
+        {% endfor %}
+      </section>
+      {% endif %}
+
+      {% if about.experience.size > 0 %}
+      <section class="resume-section" aria-labelledby="experience-title">
+        <h2 id="experience-title">Experience</h2>
+        {% for entry in about.experience %}
+        <article class="resume-entry">
+          <h3>{{ entry.title | escape }}</h3>
+          <p class="resume-meta">{{ entry.organization | escape }}{% if entry.location %} · {{ entry.location | escape }}{% endif %}{% if entry.dates %} · {{ entry.dates | escape }}{% endif %}</p>
+          <p>{{ entry.description | escape | newline_to_br }}</p>
         </article>
         {% endfor %}
       </section>
