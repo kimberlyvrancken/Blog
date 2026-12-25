@@ -4,14 +4,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="{{ page.excerpt | strip_html | escape }}">
-    <title>{{ page.title }} — Blog Name</title>
+    <title>{{ page.title }} — {{ site.title }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ '/articles/article.css' | relative_url }}">
   </head>
   <body>
-    <header class="site-header"><div class="header-inner"><a class="site-name" href="{{ '/' | relative_url }}">Blog Name</a></div></header>
+    <header class="site-header"><div class="header-inner"><a class="site-name" href="{{ '/' | relative_url }}">{{ site.title }}</a></div></header>
     <main class="article-main">
       <a class="back-link" href="{{ '/sections/' | append: page.category | downcase | append: '.html' | relative_url }}">← Back to {{ page.category }}</a>
       <article>
@@ -43,6 +43,6 @@
         {% unless has_related %}<div class="related-placeholder"><p>More articles from this subsection will appear here.</p></div>{% endunless %}
       </section>
     </main>
-    <footer class="site-footer"><div class="footer-inner">Blog Name</div></footer>
+    <footer class="site-footer"><div class="footer-inner">{{ site.title }}</div></footer>
   </body>
 </html>

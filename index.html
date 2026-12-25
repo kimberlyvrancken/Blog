@@ -6,7 +6,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="A personal blog about books, films, music, and the things in between.">
-    <title>Blog Name — Personal notes and stories</title>
+    <title>{{ site.title }} — Personal notes and stories</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -343,7 +343,7 @@
   <body>
     <header class="site-header">
       <div class="header-inner">
-        <a class="site-name" href="#home">Blog Name</a>
+        <a class="site-name" href="#home">{{ site.title }}</a>
         <nav class="site-nav" aria-label="Main navigation">
           <ul>
             <li><a href="./" aria-current="page">Home</a></li>
@@ -417,7 +417,7 @@
 
     <footer class="site-footer">
       <div class="footer-inner">
-        <span>Blog Name</span>
+        <span>{{ site.title }}</span>
       </div>
     </footer>
   </body>
