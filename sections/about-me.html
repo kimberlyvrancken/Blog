@@ -29,6 +29,7 @@ permalink: /sections/about-me.html
     </style>
   </head>
   <body>
+    {% assign about = site.data.about %}
     <header class="site-header">
       <div class="header-inner">
         <a class="site-name" href="../index.html">Blog Name</a>
@@ -45,61 +46,65 @@ permalink: /sections/about-me.html
       <a class="back-link" href="../index.html">← Back to the homepage</a>
       <header class="section-intro">
         <h1>About me</h1>
-        <p class="profile-lede">A short introduction goes here. Share your background, what you care about, and the kind of work you enjoy doing.</p>
+        <p class="profile-lede">{{ about.profile_intro | escape }}</p>
       </header>
 
+      {% if about.experience.size > 0 %}
       <section class="resume-section" aria-labelledby="experience-title">
         <h2 id="experience-title">Experience</h2>
+        {% for entry in about.experience %}
         <article class="resume-entry">
-          <h3>[Role or position]</h3>
-          <p class="resume-meta">[Organization] · [Location] · [Start year–end year]</p>
-          <p>Describe your responsibilities and the results you achieved. Keep it concise and use specific examples where possible.</p>
+          <h3>{{ entry.title | escape }}</h3>
+          <p class="resume-meta">{{ entry.organization | escape }}{% if entry.location %} · {{ entry.location | escape }}{% endif %}{% if entry.dates %} · {{ entry.dates | escape }}{% endif %}</p>
+          <p>{{ entry.description | escape | newline_to_br }}</p>
         </article>
-        <article class="resume-entry">
-          <h3>[Previous role or position]</h3>
-          <p class="resume-meta">[Organization] · [Location] · [Start year–end year]</p>
-          <p>Add another experience, internship, volunteer role, or independent project.</p>
-        </article>
+        {% endfor %}
       </section>
+      {% endif %}
 
+      {% if about.highlights.size > 0 %}
       <section class="resume-section" aria-labelledby="highlights-title">
         <h2 id="highlights-title">Highlights</h2>
         <ul class="resume-list">
-          <li>[A meaningful achievement, recognition, or milestone]</li>
-          <li>[A project or contribution you are especially proud of]</li>
-          <li>[A result you can describe with a clear example or number]</li>
+          {% for highlight in about.highlights %}<li>{{ highlight | escape }}</li>{% endfor %}
         </ul>
       </section>
+      {% endif %}
 
+      {% if about.portfolio.size > 0 %}
       <section class="resume-section" aria-labelledby="portfolio-title">
         <h2 id="portfolio-title">Portfolio</h2>
+        {% for entry in about.portfolio %}
         <article class="resume-entry">
-          <h3>[Project or portfolio item]</h3>
-          <p class="resume-meta">[Year] · [Your role or contribution]</p>
-          <p>Introduce the work, the goal, and what you contributed. Add a link or image when you are ready.</p>
+          <h3>{% if entry.url and entry.url != "" %}<a href="{{ entry.url | escape }}">{{ entry.title | escape }}</a>{% else %}{{ entry.title | escape }}{% endif %}</h3>
+          <p class="resume-meta">{{ entry.year | escape }}{% if entry.role %} · {{ entry.role | escape }}{% endif %}</p>
+          <p>{{ entry.description | escape | newline_to_br }}</p>
         </article>
-        <article class="resume-entry">
-          <h3>[Another project or piece of work]</h3>
-          <p class="resume-meta">[Year] · [Your role or contribution]</p>
-          <p>Use this space for another project, publication, exhibition, or piece of work.</p>
-        </article>
+        {% endfor %}
       </section>
+      {% endif %}
 
+      {% if about.education.size > 0 %}
       <section class="resume-section" aria-labelledby="education-title">
         <h2 id="education-title">Education</h2>
+        {% for entry in about.education %}
         <article class="resume-entry">
-          <h3>[Degree, qualification, or course]</h3>
-          <p class="resume-meta">[School or institution] · [Location] · [Year]</p>
-          <p>[Optional focus area, distinction, or relevant detail]</p>
+          <h3>{{ entry.title | escape }}</h3>
+          <p class="resume-meta">{{ entry.institution | escape }}{% if entry.location %} · {{ entry.location | escape }}{% endif %} · {{ entry.year | escape }}</p>
+          {% if entry.description %}<p>{{ entry.description | escape | newline_to_br }}</p>{% endif %}
         </article>
+        {% endfor %}
       </section>
+      {% endif %}
 
+      {% if about.skills.size > 0 %}
       <section class="resume-section" aria-labelledby="skills-title">
         <h2 id="skills-title">Skills and interests</h2>
         <ul class="skill-list">
-          <li>[Skill]</li><li>[Skill]</li><li>[Tool or method]</li><li>[Language or interest]</li>
+          {% for skill in about.skills %}<li>{{ skill | escape }}</li>{% endfor %}
         </ul>
       </section>
+      {% endif %}
     </main>
     <footer class="site-footer"><div class="footer-inner">Blog Name</div></footer>
   </body>

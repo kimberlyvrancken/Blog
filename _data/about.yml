@@ -1,0 +1,42 @@
+welcome_title: 'Welcome to "placeholder blog name", I hope you stick around for a while'
+welcome_text: A short introduction goes here. Share a little about who you are, what you enjoy, and what readers can expect to find on this blog.
+profile_intro: A short introduction goes here. Share your background, what you care about, and the kind of work you enjoy doing.
+photo: ""
+photo_alt: ""
+experience:
+  - title: "[Role or position]"
+    organization: "[Organization]"
+    location: "[Location]"
+    dates: "[Start year–end year]"
+    description: Describe your responsibilities and the results you achieved. Keep it concise and use specific examples where possible.
+  - title: "[Previous role or position]"
+    organization: "[Organization]"
+    location: "[Location]"
+    dates: "[Start year–end year]"
+    description: Add another experience, internship, volunteer role, or independent project.
+highlights:
+  - "[A meaningful achievement, recognition, or milestone]"
+  - "[A project or contribution you are especially proud of]"
+  - "[A result you can describe with a clear example or number]"
+portfolio:
+  - title: "[Project or portfolio item]"
+    year: "[Year]"
+    role: "[Your role or contribution]"
+    description: Introduce the work, the goal, and what you contributed.
+    url: ""
+  - title: "[Another project or piece of work]"
+    year: "[Year]"
+    role: "[Your role or contribution]"
+    description: Use this space for another project, publication, exhibition, or piece of work.
+    url: ""
+education:
+  - title: "[Degree, qualification, or course]"
+    institution: "[School or institution]"
+    location: "[Location]"
+    year: "[Year]"
+    description: "[Optional focus area, distinction, or relevant detail]"
+skills:
+  - "[Skill]"
+  - "[Skill]"
+  - "[Tool or method]"
+  - "[Language or interest]"

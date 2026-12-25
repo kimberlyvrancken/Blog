@@ -256,6 +256,8 @@
         aspect-ratio: auto;
       }
 
+      .profile-photo { display: block; width: 100%; height: 210px; object-fit: cover; }
+
       .article-type {
         display: inline-block;
         margin-top: auto;
@@ -346,12 +348,16 @@
 
     <main id="home">
       <section class="about-preview" aria-labelledby="about-preview-title">
-        <h2 id="about-preview-title">Welcome to "placeholder blog name", I hope you stick around for a while</h2>
+        <h2 id="about-preview-title">{{ site.data.about.welcome_title | escape }}</h2>
         <div class="about-body">
           <div>
-          <p>A short introduction goes here. Share a little about who you are, what you enjoy, and what readers can expect to find on this blog.</p>
+          <p>{{ site.data.about.welcome_text | escape }}</p>
           </div>
-          <div class="about-image image-placeholder" role="img" aria-label="Placeholder for an about me photo"><span>Profile photo</span></div>
+          {% if site.data.about.photo and site.data.about.photo != "" %}
+            <img class="about-image profile-photo" src="{{ site.data.about.photo | relative_url }}" alt="{{ site.data.about.photo_alt | escape }}">
+          {% else %}
+            <div class="about-image image-placeholder" role="img" aria-label="Placeholder for an about me photo"><span>Profile photo</span></div>
+          {% endif %}
         </div>
       </section>
 

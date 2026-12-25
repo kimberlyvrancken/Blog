@@ -9,6 +9,59 @@ media_folder: assets/uploads
 public_folder: /assets/uploads
 
 collections:
+  - name: about
+    label: About me
+    files:
+      - name: profile
+        label: Profile and CV
+        file: _data/about.yml
+        format: yaml
+        fields:
+          - { label: Homepage welcome title, name: welcome_title, widget: string }
+          - { label: Homepage introduction, name: welcome_text, widget: text }
+          - { label: Profile introduction, name: profile_intro, widget: text }
+          - { label: Profile photo, name: photo, widget: image, required: false }
+          - { label: Photo description, name: photo_alt, widget: string, required: false }
+          - label: Experience
+            name: experience
+            widget: list
+            required: false
+            fields:
+              - { label: Role, name: title, widget: string }
+              - { label: Organization, name: organization, widget: string }
+              - { label: Location, name: location, widget: string, required: false }
+              - { label: Dates, name: dates, widget: string }
+              - { label: Description, name: description, widget: text }
+          - label: Highlights
+            name: highlights
+            widget: list
+            required: false
+            field: { label: Highlight, name: highlight, widget: string }
+          - label: Portfolio
+            name: portfolio
+            widget: list
+            required: false
+            fields:
+              - { label: Project title, name: title, widget: string }
+              - { label: Year, name: year, widget: string, required: false }
+              - { label: Role, name: role, widget: string, required: false }
+              - { label: Description, name: description, widget: text }
+              - { label: Project link, name: url, widget: string, required: false }
+          - label: Education
+            name: education
+            widget: list
+            required: false
+            fields:
+              - { label: Qualification, name: title, widget: string }
+              - { label: Institution, name: institution, widget: string }
+              - { label: Location, name: location, widget: string, required: false }
+              - { label: Year, name: year, widget: string }
+              - { label: Description, name: description, widget: text, required: false }
+          - label: Skills and interests
+            name: skills
+            widget: list
+            required: false
+            field: { label: Skill, name: skill, widget: string }
   - name: posts
     label: Articles
     label_singular: Article
