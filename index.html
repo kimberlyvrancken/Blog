@@ -381,7 +381,7 @@
 
       <section class="current-section" aria-label="Current reading, watching, and listening">
         <div class="current-grid">
-          {% assign overview_keys = "reading,watching,listening" | split: "," %}
+          {% assign overview_keys = "reading,listening,watching" | split: "," %}
           {% for key in overview_keys %}
           {% assign card = site.data.overview[key] %}
           <article class="current-card">
