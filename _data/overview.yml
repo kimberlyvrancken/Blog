@@ -1,16 +1,16 @@
 title: Homepage overview
 reading:
   title: What I’m reading
-  image: ""
+  image: /assets/uploads/front-medium-891366103.jpg
   image_alt: ""
   placeholder: Book cover image
 watching:
   title: What I’m watching
-  image: ""
+  image: /assets/uploads/mockingjay_part_2_poster.jpg
   image_alt: ""
   placeholder: Movie image
 listening:
   title: What I’m listening to
-  image: ""
+  image: /assets/uploads/1520-1.jpg
   image_alt: ""
   placeholder: Album cover image
