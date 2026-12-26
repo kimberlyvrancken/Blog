@@ -1,7 +1,7 @@
 title: "Kimberly's Cosy Corner"
 description: A personal blog about books, films, music, and the things in between.
 url: https://kimberlyvrancken.github.io
-baseurl: /KimberlyBlog
+baseurl: /blog
 markdown: kramdown
 permalink: /articles/:title/
 timezone: Europe/Brussels

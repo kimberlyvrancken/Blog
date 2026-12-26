@@ -3,8 +3,8 @@ backend:
   turbo_site_id: 394781cf-a85f-44d6-bb99-019ea6c8eba4
   branch: main
 
-site_url: https://kimberlyvrancken.github.io/KimberlyBlog
-display_url: https://kimberlyvrancken.github.io/KimberlyBlog
+site_url: https://kimberlyvrancken.github.io/blog
+display_url: https://kimberlyvrancken.github.io/blog
 media_folder: assets/uploads
 public_folder: /assets/uploads
 
