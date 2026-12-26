@@ -1,9 +1,11 @@
-welcome_title: Welcome to Kimberly's Cosy Corner, I hope you stick around for a while
-welcome_text: A short introduction goes here. Share a little about who you are,
-  what you enjoy, and what readers can expect to find on this blog.
-profile_intro: A short introduction goes here. Share your background, what you
-  care about, and the kind of work you enjoy doing.
-photo: ""
+welcome_title: Welcome to Kimberly's Cosy Corner.
+welcome_text: >+
+  Hey everyone, 
+
+  I'm Kimberly and I aspire to be a culture journalist one day. This blog is my manifestation for that dream. From book reviews to interviews with directors; you'll find it all here. So I hope you stick around for a while. 
+
+profile_intro: "A little glance into my experience and background. "
+photo: /assets/uploads/img_5184.jpeg
 photo_alt: ""
 experience:
   - title: Online journalist
