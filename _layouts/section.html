@@ -13,7 +13,7 @@
   <body>
     <header class="site-header">
       <div class="header-inner">
-        <a class="site-name" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+        <a class="site-name" href="{{ '/' | relative_url }}">{% include brand.html %}</a>
         <nav class="site-nav" aria-label="Section navigation"><ul>
           <li><a href="{{ '/' | relative_url }}">Home</a></li>
           <li><a href="{{ '/sections/about-me.html' | relative_url }}">About me</a></li>

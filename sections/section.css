@@ -13,7 +13,8 @@ body { margin: 0; }
 a { color: inherit; }
 .site-header { border-bottom: 1px solid var(--line); background: rgba(253, 250, 255, 0.94); }
 .header-inner { width: min(1120px, calc(100% - 48px)); min-height: 76px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.site-name { flex: 0 0 auto; color: #30283b; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.035em; text-decoration: none; }
+.site-name { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 0.4em; color: #30283b; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.035em; text-decoration: none; }
+.brand-bear { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; font-size: 1.55em; line-height: 1; filter: drop-shadow(0 2px 2px rgba(80, 48, 74, 0.25)); }
 .site-nav ul { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 9px 22px; margin: 0; padding: 0; list-style: none; }
 .site-nav a { color: #5f5669; font-size: 0.9rem; text-decoration: none; }
 .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--accent); text-decoration: underline; text-underline-offset: 0.22em; }

@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="{{ '/articles/article.css' | relative_url }}">
   </head>
   <body>
-    <header class="site-header"><div class="header-inner"><a class="site-name" href="{{ '/' | relative_url }}">{{ site.title }}</a></div></header>
+    <header class="site-header"><div class="header-inner"><a class="site-name" href="{{ '/' | relative_url }}">{% include brand.html %}</a></div></header>
     <main class="article-main">
       <a class="back-link" href="{{ '/sections/' | append: page.category | downcase | append: '.html' | relative_url }}">← Back to {{ page.category }}</a>
       <article>
