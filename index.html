@@ -271,13 +271,15 @@
 
       .about-body {
         display: grid;
-        grid-template-columns: minmax(0, 1.2fr) minmax(190px, 1fr);
+        grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
         align-items: center;
         gap: 30px;
       }
 
       .about-image {
         width: 100%;
+        max-width: 300px;
+        justify-self: end;
         min-height: 0;
         aspect-ratio: 4 / 3;
       }
@@ -348,7 +350,7 @@
         .posts-heading p { max-width: 125px; text-align: right; line-height: 1.45; }
         .about-preview { margin-bottom: 24px; padding: 23px 21px; }
         .about-body { grid-template-columns: 1fr; gap: 20px; }
-        .about-image { min-height: 0; aspect-ratio: 4 / 3; }
+        .about-image { min-height: 0; aspect-ratio: 4 / 3; justify-self: start; }
         .profile-photo { aspect-ratio: auto; }
         .footer-inner { min-height: 64px; }
       }
