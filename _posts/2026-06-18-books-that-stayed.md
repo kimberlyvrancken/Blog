@@ -1,7 +1,7 @@
 ---
 title: The books that stayed with me after the last page
 date: 2026-06-18 09:00:00 +0200
-category: Literature
+category: Library
 excerpt: Some stories leave the room with you. I’ve been thinking about the ones that keep returning in small, unexpected moments.
 article_type: review
 ---

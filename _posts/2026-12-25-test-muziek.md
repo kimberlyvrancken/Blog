@@ -1,7 +1,7 @@
 ---
 title: Test Muziek
 date: 2026-12-25T13:06:00+01:00
-category: Music
+category: Playlists
 excerpt: Ik hou van muziek
 article_type: essay
 rating: 1

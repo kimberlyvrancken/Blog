@@ -1,7 +1,7 @@
 ---
 title: A quiet film for a rainy afternoon
 date: 2026-06-09 09:00:00 +0200
-category: Movies
+category: Cinema
 excerpt: On soft light, unhurried scenes, and a story that leaves just enough room for your own thoughts.
 article_type: review
 ---

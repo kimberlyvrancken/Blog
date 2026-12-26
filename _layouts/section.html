@@ -16,10 +16,10 @@
         <a class="site-name" href="{{ '/' | relative_url }}">{% include brand.html %}</a>
         <nav class="site-nav" aria-label="Section navigation"><ul>
           <li><a href="{{ '/' | relative_url }}">Home</a></li>
-          <li><a href="{{ '/sections/about-me.html' | relative_url }}">About me</a></li>
-          <li><a href="{{ '/sections/literature.html' | relative_url }}"{% if page.category == "Literature" %} aria-current="page"{% endif %}>Literature</a></li>
-          <li><a href="{{ '/sections/movies.html' | relative_url }}"{% if page.category == "Movies" %} aria-current="page"{% endif %}>Movies</a></li>
-          <li><a href="{{ '/sections/music.html' | relative_url }}"{% if page.category == "Music" %} aria-current="page"{% endif %}>Music</a></li>
+          <li><a href="{{ '/sections/authors-note.html' | relative_url }}">Author’s note</a></li>
+          <li><a href="{{ '/sections/library.html' | relative_url }}"{% if page.category == "Library" %} aria-current="page"{% endif %}>Library</a></li>
+          <li><a href="{{ '/sections/cinema.html' | relative_url }}"{% if page.category == "Cinema" %} aria-current="page"{% endif %}>Cinema</a></li>
+          <li><a href="{{ '/sections/playlists.html' | relative_url }}"{% if page.category == "Playlists" %} aria-current="page"{% endif %}>Playlists</a></li>
           <li><a href="{{ '/sections/other.html' | relative_url }}"{% if page.category == "Other" %} aria-current="page"{% endif %}>Other</a></li>
         </ul></nav>
       </div>

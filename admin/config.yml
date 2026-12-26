@@ -10,14 +10,14 @@ public_folder: /assets/uploads
 
 collections:
   - name: about
-    label: About me
+    label: Author’s note
     files:
       - name: profile
         label: Profile and CV
         file: _data/about.yml
         format: yaml
         fields:
-          - { label: Entry name, name: title, widget: hidden, default: About me }
+          - { label: Entry name, name: title, widget: hidden, default: Author’s note }
           - { label: Homepage welcome title, name: welcome_title, widget: string }
           - { label: Homepage introduction, name: welcome_text, widget: text }
           - { label: Profile introduction, name: profile_intro, widget: text }
@@ -102,9 +102,9 @@ collections:
         name: category
         widget: select
         options:
-          - Literature
-          - Movies
-          - Music
+          - Library
+          - Cinema
+          - Playlists
           - Other
       - label: Short preview
         name: excerpt
