@@ -282,7 +282,7 @@
         aspect-ratio: 4 / 3;
       }
 
-      .profile-photo { display: block; height: auto; object-fit: cover; }
+      .profile-photo { display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; }
 
       .article-type {
         display: inline-block;
@@ -349,6 +349,7 @@
         .about-preview { margin-bottom: 24px; padding: 23px 21px; }
         .about-body { grid-template-columns: 1fr; gap: 20px; }
         .about-image { min-height: 0; aspect-ratio: 4 / 3; }
+        .profile-photo { aspect-ratio: auto; }
         .footer-inner { min-height: 64px; }
       }
 
