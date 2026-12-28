@@ -25,6 +25,23 @@
           <div class="article-rating" role="img" aria-label="{% if rating_value > 0 %}Rated {{ rating_value }} out of 5{% else %}Not yet rated{% endif %}">{% for star in (1..5) %}{% if star <= rating_value %}★{% else %}☆{% endif %}{% endfor %}</div>
         {% endif %}
         <div class="article-content">{{ content }}</div>
+        {% if page.ranking and page.ranking.size > 0 %}
+          <section class="article-ranking" aria-labelledby="ranking-title">
+            <h2 id="ranking-title">Ranking</h2>
+            <ol class="ranking-list">
+              {% for item in page.ranking %}
+                <li class="ranking-item">
+                  <span class="ranking-number" aria-hidden="true">{{ forloop.index }}</span>
+                  {% if item.image %}<img class="ranking-image" src="{{ item.image | relative_url }}" alt="{{ item.image_alt | default: item.title | escape }}" loading="lazy">{% endif %}
+                  <div class="ranking-details">
+                    <h3>{{ item.title | escape }}</h3>
+                    {% if item.description %}<p>{{ item.description | escape | newline_to_br }}</p>{% endif %}
+                  </div>
+                </li>
+              {% endfor %}
+            </ol>
+          </section>
+        {% endif %}
       </article>
       {% assign related_posts = site.posts | where: "category", page.category %}
       <section class="related-section" aria-labelledby="related-title">

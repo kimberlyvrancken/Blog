@@ -136,3 +136,15 @@ collections:
       - label: Article
         name: body
         widget: markdown
+      - label: Ranking
+        name: ranking
+        widget: list
+        required: false
+        max: 14
+        hint: Add up to 14 items. Put the highest ranked item first.
+        summary: '{{fields.title}}'
+        fields:
+          - { label: Item name, name: title, widget: string }
+          - { label: Picture, name: image, widget: image }
+          - { label: Picture description, name: image_alt, widget: string, required: false }
+          - { label: Your notes, name: description, widget: text, required: false }
