@@ -140,8 +140,7 @@ collections:
         name: ranking
         widget: list
         required: false
-        max: 14
-        hint: Add up to 14 items. Put the highest ranked item first.
+        hint: Add as many items as you like. Put the highest ranked item first.
         summary: '{{fields.title}}'
         fields:
           - { label: Item name, name: title, widget: string }
