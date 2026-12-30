@@ -31,9 +31,9 @@ h1 { margin: 0 0 20px; font-size: clamp(2.6rem, 7vw, 4.7rem); font-weight: 500; 
 .article-ranking { margin-top: 40px; }
 .article-ranking h2 { margin: 0 0 20px; font-size: 2rem; font-weight: 500; }
 .ranking-list { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
-.ranking-item { display: flex; align-items: center; gap: 20px; padding: 18px; border: 1px solid var(--line); background: var(--paper); }
-.ranking-number { flex: 0 0 2ch; color: var(--accent); font-size: 2rem; text-align: center; }
-.ranking-image { width: 120px; height: 140px; object-fit: contain; }
+.ranking-item { display: flex; align-items: flex-start; gap: 20px; padding: 18px; border: 1px solid var(--line); background: var(--paper); }
+.ranking-number { flex: 0 0 2ch; color: var(--accent); font-size: 2rem; line-height: 1; text-align: left; }
+.ranking-image { width: 120px; height: 140px; object-fit: contain; object-position: left top; }
 .ranking-details { min-width: 0; }
 .ranking-details h3 { margin: 0; font-size: 1.6rem; font-weight: 600; }
 .ranking-details p { margin: 6px 0 0; color: var(--muted); font-size: 1.15rem; line-height: 1.5; }
