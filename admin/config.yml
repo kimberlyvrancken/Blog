@@ -3,6 +3,8 @@ backend:
   turbo_site_id: 2a3d49f4-386c-4178-8408-2fc472cc48d9
   branch: main
 
+publish_mode: editorial_workflow
+
 site_url: https://kimberlyvrancken.github.io/Blog
 display_url: https://kimberlyvrancken.github.io/Blog
 media_folder: assets/uploads
